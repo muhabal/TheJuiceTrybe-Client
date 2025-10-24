@@ -1,0 +1,165 @@
+{% extends 'layouts/a.html' %}
+{% load static %}
+
+
+{% block style %}
+  <style type="text/tailwindcss">
+    :root{
+      --font1: "SUSE Mono", sans-serif;
+      --font2: "Ubuntu", serif;
+      --primary-color: rgb(20, 20, 20);
+      --primary-hover: rgb(39, 39, 39);
+      --box-shadow1:  0 10px 15px -3px rgba(0, 0, 0, 0.966);
+    }
+
+    .font1{
+      font-family: var(--font1);
+    }
+
+    .font2{
+      font-family: var(--font2);
+    }
+
+    header{
+      background: var(--primary-color)
+    }
+
+    .hoverlist>*>a {
+      @apply p-4 duration-150 -translate-y-15 md:translate-y-0;
+    }
+
+    .card{
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      position: relative;
+      border-radius: 1rem;
+      box-shadow: 0 10px 15px -3px rgba(0, 0, 0, .1);
+      margin-bottom: 2rem;
+      background-color: rgb(248, 247, 247);
+      padding-bottom: 1rem;
+    }
+    .button{
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      border-radius: .5rem;
+      cursor: pointer;
+      padding: 0 .8rem;
+      min-height: 3rem;
+      font-weight: 600;
+      box-shadow: 0 4px 3px rgba(0, 0, 0, .1);
+      transition-property: transform;
+      transition:all .1s ease;
+      color: white;
+      background-color: var(--primary-color);
+    }
+
+    .button:hover{
+      background-color: var(--primary-hover);
+    }
+    .product-card{
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      border-radius: .5rem;
+      align-items: center;
+      box-shadow: 0 10px 15px -3px rgba(0, 0, 0, .1);
+      background-color: white;
+      padding: 1rem;
+      transition: all .3s ease-in;
+    }
+
+    .product-card:hover{
+      box-shadow: none;
+    }
+
+    h2{
+      font-family: var(--font1);
+      font-size: 1rem;
+    }
+
+    .receipt-card>*>div{
+      @apply flex col-span-1 gap-1 items-center
+    }
+  </style>
+{% endblock %}
+  
+
+{% block hero %}
+  <h2 class="!text-lg !font-semibold">Pre-Order prodcuts</h2>
+  <p>Below you can pre-order products that are not in stock</p>
+{% endblock %}
+
+{% block content %}
+  <content class="grid grid-cols-3 max-w-7xl mt-5 mx-auto">
+    <main class="card mx-[5%] md:mr-[5%] col-span-full md:col-span-2 p-5">
+      <section id="products-container" class="[&>div]:mb-4">
+      </section>
+    </main>
+    <aside class="card col-span-full h-fit md:col-span-1 mx-[5%] md:mx-0 pt-4 px-2">
+      <h2 class="!text-lg">Pre-Order Cart</h2>
+      <section class="p-4 shadow-md rounded-lg"
+        x-data="{ cart:'Cart is empty', empty:true,   
+          init(){
+            console.log(this.empty)
+            if (localStorage.getItem('preOrderCart')){
+              this.cart = JSON.parse(localStorage.getItem('preOrderCart'))
+              this.empty = false
+            }
+          }
+        }"      
+      >
+        <ul class="empty receipt-card [&>li]:grid [&>li]:grid-cols-5">
+          <span x-show="empty">Cart is empty</span>
+          <template x-if="cart!='Cart is empty'">
+            <template  x-for="(value,index) in cart">
+              <li x-bind:data-id="value.originId" x-bind:data-size="value.size" x-data="{hovered:false}"
+                @mouseenter="hovered = true"
+                @mouseleave="hovered = false" 
+              >
+                <span class="col-span-2 truncate"x-text="value.name"></span>
+                <span x-text="value.size"></span>               
+                <div class="">
+                  <span x-text="value.quantity">${quantity}</span>
+                  <img data-action="add" class="h-5 cursor-pointer" src="https://img.icons8.com/small/64/plus.png" alt="add"/>
+                  <img data-action="minus" class="h-5 cursor-pointer" src="https://img.icons8.com/small/64/minus.png" alt="minus"/>
+                </div>
+                <div>
+                  <span x-text="'₦' + Number(value.quantity)*Number(value.price)"></span>
+                  <img id="delete-btn" x-show="hovered" class="h-5 cursor-pointer" src="https://img.icons8.com/small/64/delete.png" alt="delete"/>
+                </div>             
+              </li>         
+            </template>
+          </template>
+        </ul>
+        <ul id="cart-container" class="empty receipt-card [&>li]:grid [&>li]:grid-cols-5"></ul>
+      </section>
+      <section x-data="{discount:false}" class="p-4 mt-4">
+        <div id="order-total" class="text-lg flex justify-between align-items"
+        x-data="
+          { cost:0 , items:0,
+          
+            init(){
+              if (localStorage.getItem('pcart-total')){
+                this.items = JSON.parse(localStorage.getItem('pcart-total')).items
+
+                this.cost = JSON.parse(localStorage.getItem('pcart-total')).cost
+              }
+            }
+          }"        
+        >
+          <span>Cart Total (<span x-text="items">0</span>):</span>
+          <span x-bind:class="discount ? 'line-through text-md text-gray-300' : ''" x-text="'₦' + cost "></span><span x-show="discount">₦0</span>
+        </div>
+        <span x-show="discount" class="text-teal-700 text-sm'">10% discount applied</span>
+      </section>
+      <a id="checkout" class="button !hidden">Checkout</a>
+    </aside>
+  </content>
+{% endblock %}
+
+{% block pagescript %}
+  <script type="module" src="{% static 'js/store/pre-order.js' %}"></script>
+{% endblock %}

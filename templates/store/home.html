@@ -1,0 +1,98 @@
+{% extends 'layouts/a.html' %}
+{% load static %}
+
+
+{% block hero %}
+  <h2 class="!text-lg !font-semibold">Welcome to The JuiceTrybe</h2>
+  <p>Go ahead and order the JuiceTrybe experience below!</p>        
+{% endblock %}
+  
+
+
+{% block content %}
+  <content class="grid grid-cols-3 max-w-7xl mt-5 mx-auto text-black">
+    <main class="card col-span-full md:col-span-2 bg-red-700 mx-[5%] md:mx-auto md:mr-[5%] p-4">
+      <section class="mb-4">
+        <search>
+          <form action="">
+            <div class="flex items-center gap-2">
+              <input class="w-full rounded-md shadow h-10 pl-4" id="search" type="search" placeholder="What product are you looking for?">
+              <label for="search">
+                <img class="h-5 cursor-pointer select-none" src="https://img.icons8.com/tiny-bold/64/search.png" alt="search"/>
+              </label>
+            </div>
+          </form>
+        </search>
+      </section>
+      <section id="products-container" class="grid grid-cols-2 md:grid-cols-3 gap-5 font1 product-card">
+      </section>
+    </main>
+    <aside class="card col-span-full h-fit md:col-span-1 mx-[5%] md:mx-0 pt-4 px-2">
+      <h2 class="!text-lg">Shopping Cart</h2>
+      <section class="p-4 shadow-md rounded-lg"
+        x-data="{ cart:'Cart is empty', empty:true,   
+          init(){
+            console.log(this.empty)
+            if (localStorage.getItem('cart')){
+              this.cart = JSON.parse(localStorage.getItem('cart'))
+              this.empty = false
+            }
+          }
+        }"     
+      >
+        
+        <ul class="receipt-card [&>li]:grid [&>li]:grid-cols-5"  
+          >        
+          <span x-show="empty">Cart is empty</span>    
+          <template x-if="cart!='Cart is empty'">
+            <template  x-for="(value,index) in cart">
+              <li x-bind:data-id="value.originId" x-bind:data-size="value.size" x-data="{hovered:false}"
+                @mouseenter="hovered = true"
+                @mouseleave="hovered = false" 
+              >
+                <span class="col-span-2 truncate"x-text="value.name"></span>
+                <span x-text="value.size"></span>               
+                <div class="">
+                  <span x-text="value.quantity">${quantity}</span>
+                  <img data-action="add" class="h-5 cursor-pointer" src="https://img.icons8.com/small/64/plus.png" alt="add"/>
+                  <img data-action="minus" class="h-5 cursor-pointer" src="https://img.icons8.com/small/64/minus.png" alt="minus"/>
+                </div>
+                <div>
+                  <span x-text="'₦' + Number(value.quantity)*Number(value.price)"></span>
+                  <img id="delete-btn" x-show="hovered" class="h-5 cursor-pointer" src="https://img.icons8.com/small/64/delete.png" alt="delete"/>
+                </div>             
+              </li>         
+            </template>
+          </template>
+
+        </ul>
+        <ul id="cart-container" class="receipt-card [&>li]:grid [&>li]:grid-cols-5"></ul>
+      </section>
+      <section x-data="{discount:false}" class="p-4 mt-4">
+        <div id="order-total" class="text-lg flex justify-between align-items"
+        x-data="
+          { cost:0 , items:0,
+          
+            init(){
+              if (localStorage.getItem('cart-total')){
+                this.items = JSON.parse(localStorage.getItem('cart-total')).items
+
+                this.cost = JSON.parse(localStorage.getItem('cart-total')).cost
+              }
+            }
+          }"
+        >
+          <span>Cart Total (<span x-text="items">0</span>):</span>
+          <span x-bind:class="discount ? 'line-through text-md text-gray-300' : ''" x-text="'₦' + cost "></span><span x-show="discount">₦0</span>
+        </div>
+        <span x-show="discount" class="text-teal-700 text-sm'">10% discount applied</span>
+      </section>
+      <a id="checkout" class="button !hidden">Checkout</a>
+    </aside>
+  </content> 
+{% endblock %}
+
+{% block pagescript %}
+  <script type="module" src="{% static 'js/store/index.js' %}"></script>
+{% endblock %}
+  

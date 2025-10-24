@@ -1,0 +1,76 @@
+{% extends 'layouts/b.html' %}
+{% load static %}
+
+
+{% block addscript %}
+  <script>
+    if (!localStorage.getItem('cart')){
+      window.location.href = '/'
+    }
+  </script>
+{% endblock %}
+
+
+
+{% block hero %}
+<h2 class="!text-lg !font-semibold">Checkout</h2>
+<p>complete checkout so you do not miss out on the experience</p>        
+{% endblock %}
+
+{% block content %}
+  <content class="grid grid-cols-3 max-w-7xl mt-5 mx-auto text-black">
+    <main class="card col-span-full md:col-span-2 bg-red-700 mx-[5%] md:mx-auto md:mr-[5%] p-4">
+      <h2 class="font-bold !text-lg mb-4">Delivery Info</h2>
+      <section>
+        <form action="">
+          <input class="outline" type="text">
+        </form>
+      </section>
+      <section></section>
+    </main>
+    <aside class="card col-span-full h-fit md:col-span-1 mx-[5%] md:mx-0 pt-4 px-2">
+      <h2 class="!text-lg font-semibold">Order Summary</h2>
+      <section class="p-4 shadow-md rounded-lg">
+        <ul id="cart-container" class="empty receipt-card [&>li]:grid [&>li]:grid-cols-5" x-data="{ cart:JSON.parse(localStorage.getItem('cart')) ,
+        
+          init(){
+            if (localStorage.getItem('page') == 'pre-order'){
+              this.cart = JSON.parse(localStorage.getItem('preOrderCart'))
+            }
+          }
+        }">
+        <template x-for="(value,index) in cart">
+          <li>
+            <span class="col-span-2 truncate" x-text="value.name"></span>
+            <span x-text="value.size"></span>
+            <span x-text="value.quantity"></span>
+            <span x-text="'₦' + value.total"></span>
+          </li>          
+        </template>
+        </ul>
+      </section>
+
+      <section class="p-4 mt-4">
+        <div class="text-lg flex justify-between align-items"  x-data="
+            { cost:0 , items:0,
+            
+              init(){
+                if (localStorage.getItem('page') == 'pre-order'){
+                  var info = JSON.parse(localStorage.getItem('pcart-total'))
+                }else{
+                  var info = JSON.parse(localStorage.getItem('cart-total'))                  
+                }
+
+                this.items = info.items
+                this.cost = info.cost
+          
+              }
+            }">
+          <span>Order Total (<span x-text="items">0</span>):</span>
+          <span x-text="'₦' + cost"></span>
+        </div>
+      </section>
+    </aside>
+  </content>        
+{% endblock %}
+

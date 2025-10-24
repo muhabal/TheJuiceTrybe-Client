@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+  
+
+{% block layout %}
+<hero class="grid bg-gray-700 text-white text-center bg-cover z-10 relative bg-center bg-[url('http://127.0.0.1:8001/static/images/fresh-lime-drinks-macro-shot.jpg')]">
+  <div class="col-start-1 row-start-1 bg-gray-800 opacity-40 w-full h-full z-[-1]"></div>
+  <div class="col-start-1 row-start-1 py-24 px-10">
+    
+    {% block hero %}
+
+    {% endblock hero %}
+      
+
+  </div>
+</hero>
+  
+  {% block content %}
+    
+  {% endblock %}
+
+{% endblock %}
+
+
+    

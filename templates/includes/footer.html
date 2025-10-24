@@ -1,0 +1,54 @@
+  <footer class="grid grid-cols-4 bg-gray-300 items-center mb-0 gap-8 md:gap-0 p-10 text-black h-full w-screen">
+    <social class="col-span-full md:col-span-1">
+      <h2 class="!text-2xl font-bold mb-1">The JuiceTrybe</h2>
+      <div class="text-sm font2">
+        <ul class="flex gap-2 [&>li>a]:flex [&>li>a]:w-fit [&>li>a]:rounded-full [&>li>a]:items-center [&>li>a]:bg-white [&>li>a]:p-2">
+          <li><a class="" href="">
+            <img class="h-5" src="https://img.icons8.com/tiny-bold/64/instagram-new.png" alt="instagram-new"/>
+          </a></li>
+          <li><a class="" href="">
+            <img class="h-5" src="https://img.icons8.com/small/64/facebook-new.png" alt="facebook-new"/>
+          </a></li>
+          <li><a href="">
+            <img class="h-5" src="https://img.icons8.com/small/64/twitterx.png" alt="twitterx"/>
+          </a></li>
+        </ul>
+      </div>
+    </social>
+    <nav class="font2 text-md md:text-sm col-span-full md:col-span-2">
+      <ul x-data="{footerdropDownOpen: false}" class="flex gap-5 justify-center [&>li>a]:p-4 [&>li>a:hover]:bg-gray-200 [&>li>a:hover]:rounded-lg [&>li>a]:duration-150 [&>li>a:hover]:cursor-pointer">
+        <li @click="footerdropDownOpen= !footerdropDownOpen" @click.away="footerdropDownOpen=false" class="w-fit md:w-auto">
+          <a class="flex md:inline gap-1 justify-center items-center">
+            <span>Home</span>
+            <img class="md:hidden h-4" src="https://img.icons8.com/small/16/777777/expand-arrow.png"
+            x-bind:class="footerdropDownOpen ? 'rotate-180 duration-300' : ''"
+            alt="">
+            <div x-show="footerdropDownOpen" class="absolute right-40 bg-gray-300 shadow-lg text-black rounded-lg w-40 p-2 z-20"
+            x-transition:enter="duration-300 ease-out"
+            x-transition:enter-start="opacity-0 -translate-y-6"
+            x-transition:enter-end="opacity-100 translate-y-0"
+            >
+              <ul class="[&>li:hover]:rounded-md [&>li:hover]:bg-gray-200 [&>li>a]:p-2 [&>li>a]:flex [&>li>a]:justify-center">
+                <li><a href="pre-order.html">Pre Order</a></li>
+                <li><a href="">About</a></li>
+                <li><a href="">Contact Us</a></li>
+              </ul>
+            </div>
+          </a></li>
+        <li class="hidden md:block">
+          <a href="">Pre Order</a></li>
+        <li class="hidden md:block">
+          <a href="">About</a></li>
+        <li class="hidden md:block">
+          <a href="">Contact Us</a></li>
+      </ul>
+    </nav>
+    <newsletter class="col-span-full md:col-span-1">
+      <h2>Get Notifications on restock</h2>
+      <div class="flex gap-1 items-center text-sm mt-4">
+        <input class="p-4 max-h-8 w-full outline" type="text" placeholder="email">
+        <a class="bg-black text-white flex items-center justify-center p-2 hover:bg-white hover:text-black duration-300 cursor-pointer rounded-sm hover:border">Submit</a>
+      </div>
+    </newsletter>
+  </footer>
+  <section class="flex items-center justify-center bg-gray-200 h-6 w-full text-xs">&copy;2025 The JuiceTrybe</section>

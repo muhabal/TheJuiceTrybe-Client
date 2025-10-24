@@ -1,0 +1,138 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=SUSE+Mono:ital,wght@0,100..800;1,100..800&family=Ubuntu:ital,wght@0,300;0,400;0,500;0,700;1,300;1,400;1,500;1,700&display=swap" rel="stylesheet">
+  <link rel="icon" href="{% static 'images/tjt_logo_circle.png' %}">
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.15.0/dist/cdn.min.js"></script>
+  
+  {% block addscript %}
+    
+  {% endblock %}
+    
+  <title>TheJuicetrybe</title>
+
+  
+  {% block style %}
+  <style type="text/tailwindcss">
+    :root{
+      --font1: "SUSE Mono", sans-serif;
+      --font2: "Ubuntu", serif;
+      --primary-color: rgb(20, 20, 20);
+      --primary-hover: rgb(39, 39, 39);
+      --box-shadow1:  0 10px 15px -3px rgba(0, 0, 0, 0.966);
+    }
+
+    .font1{
+      font-family: var(--font1);
+    }
+
+    .font2{
+      font-family: var(--font2);
+    }
+
+    header{
+      background: var(--primary-color)
+    }
+
+    .hoverlist>*>a {
+      @apply p-4 duration-150 -translate-y-15 md:translate-y-0;
+    }
+
+    .card{
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      position: relative;
+      border-radius: 1rem;
+      box-shadow: 0 10px 15px -3px rgba(0, 0, 0, .1);
+      margin-bottom: 2rem;
+      background-color: white;
+      padding-bottom: 1rem;
+    }
+
+    h2{
+      font-family: var(--font1);
+      font-size: 1rem;
+    }
+
+    .product-card>product {
+      @apply shadow-lg hover:shadow-none duration-300
+    }
+
+    .product-card>*>div{
+      @apply flex flex-col p-2
+    }
+
+    .product-card>*>*>span{
+      @apply text-xs md:text-sm text-teal-700
+    }
+
+    .button{
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      border-radius: .5rem;
+      cursor: pointer;
+      padding: 0 1rem;
+      min-height: 3.3rem;
+      font-weight: 600;
+      box-shadow: 0 4px 3px rgba(0, 0, 0, .1);
+      transition-property: transform;
+      transition-duration: .5s;
+      color: white;
+      background-color: var(--primary-color);
+    }
+
+    .button:hover{
+      background-color: var(--primary-hover);
+    }
+
+    .receipt-card>*>div{
+      @apply flex col-span-1 gap-1 items-center
+    }
+
+  </style>      
+  {% endblock %}
+  
+  {% block addstyle %}
+  
+  {% endblock %}
+    
+
+</head>
+
+<body class="bg-gray-100 font1 relative">
+  {% include 'includes/messages.html' %}
+  {% include 'includes/header.html' %}
+  
+  {% block layout %}
+    
+  {% endblock %}
+   
+  
+  {% block footer %}
+  {% include 'includes/footer.html' %}
+  {% endblock %}
+
+  
+  {% block basescript %}
+    <script src="{% static 'js/store/common.js' %}"></script>
+  {% endblock %}
+    
+  
+  {% block pagescript %}
+    
+  {% endblock %}
+    
+  
+</body>
+</html>

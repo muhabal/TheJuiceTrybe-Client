@@ -1,0 +1,72 @@
+  {% load static %}
+  
+  <header x-data="{ mobilenavMenu : false}" class="text-white md:flex justify-between w-screen items-center sticky top-0 z-50 [&>*]:px-8 pt-2">
+    <div class="flex items-center justify-between">
+      <logo class="text-lg">
+        <a class="flex items-center gap-1" href="">
+          <img class="h-35" src="{% static 'images/tjt_logo_white.png' %}" alt="">
+          <span class="font1">JuiceTrybe</span>
+        </a>
+      </logo>
+      <mobileicon class="md:hidden">
+        <a @click="mobilenavMenu = !mobilenavMenu" class="h-12 w-12 flex items-center justify-center cursor-pointer hover:bg-gray-700 duration-150 rounded-lg">
+          <img x-show="!mobilenavMenu" class="w-6 h-6" src="https://img.icons8.com/small/64/ffffff/menu.png" alt="">
+          <img x-show="mobilenavMenu" class="w-6 h-6" src="https://img.icons8.com/small/64/ffffff/delete-sign.png" alt="">
+        </a>
+      </mobileicon>      
+    </div>
+
+    <nav x-show="mobilenavMenu" class="md:!block h-screen w-screen md:h-auto md:w-auto md:relative absolute bg-inherit z-[-1]"
+    x-transition:enter="duration-300 ease-out"
+    x-transition:enter-start="opacity-0 -translate-y-35"
+    x-transition:enter-end="opacity-100 translate-y-0"
+    >
+      <ul class="font1 h-full flex flex-col md:flex-row gap-8 md:gap-0 items-center justify-center [&>li>a]:p-4 [&>li>a:hover]:bg-gray-800 [&>li>a:hover]:rounded-lg [&>li>a]:cursor-pointer select-none [&>li>a]:duration-150 -translate-y-15 md:translate-y-0">
+        <li>
+          <a href="/">Home</a></li>
+        <li>
+          <a href="/pre-order/">Pre-Order</a></li>
+        <li>
+          <a href="">About</a></li>
+        <li>
+          <a class="flex gap-1 items-center relative">
+            <span>Cart</span>
+            <img class="h-6" src="https://img.icons8.com/tiny-glyph/64/ffffff/shopping-cart.png" alt="shopping-cart"/>
+            <div id="cart-count" class="flex items-center justify-center absolute w-6 h-6 rounded-full bg-red-700 text-white top-1 right-1" x-data="
+            { items:0 ,
+            
+              init(){
+                if (localStorage.getItem('cart-total')){
+                  this.items = JSON.parse(localStorage.getItem('cart-total')).items
+                }
+              }
+            }
+            " x-text="items">
+            </div>
+          </a></li>
+        <li x-data="{ dropdownOpen: false}" class="relative">
+          <a @click="dropdownOpen = !dropdownOpen" @click.away="dropdownOpen = false" class="flex items-center gap-2">
+            <img class="h-6" src="https://img.icons8.com/tiny-glyph/64/ffffff/person-male.png" alt="person-male"/>
+            <img x-bind:class="dropdownOpen ? 'rotate-180 duration-300' : ''" class="h-4" src="https://img.icons8.com/small/16/777777/expand-arrow.png" alt="expand-arrow">
+          </a>
+          <div x-show="dropdownOpen" 
+          x-transition:enter="duration-300 ease-out"
+          x-transition:enter-start="opacity-0 -translate-y-6"
+          x-transition:enter-end="opacity-100 translate-y-0"
+          class="absolute right-0 bg-white text-black shadow rounded-lg w-40 p-2 z-20">
+            <ul class="[&>li:hover]:rounded-md [&>li:hover]:bg-gray-200 [&>li>a]:p-2 [&>li>a]:flex [&>li>a]:justify-end">
+              
+              {% if user.is_authenticated %}
+              <li><a href="">{{user.username}}</a></li>
+              <li><a href="{% url 'account_logout' %}">Log Out</a></li> 
+              {% else %}
+              <li><a href="{% url 'account_login' %}">Log in</a></li>    
+              <li><a href="{% url 'account_signup' %}">Sign Up</a></li>   
+              {% endif %}
+            </ul>
+          </div>          
+        </li>
+
+      </ul>
+    </nav>
+  </header>
