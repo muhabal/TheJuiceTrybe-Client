@@ -18,12 +18,18 @@
 {% endblock %}
 
 {% block content %}
-  <content class="grid grid-cols-3 max-w-7xl mt-5 mx-auto text-black">
-    <main class="card col-span-full md:col-span-2 bg-red-700 mx-[5%] md:mx-auto md:mr-[5%] p-4">
+  <content class="grid grid-cols-1 md:grid-cols-3 max-w-7xl mt-5 mx-auto text-black gap-3">
+    <main class="card col-span-full md:col-span-2 bg-red-700 mx-[5%] md:w-[100%] md:mx-auto md:mr-[5%] p-4">
       <h2 class="font-bold !text-lg mb-4">Delivery Info</h2>
       <section>
         <form action="">
-          <input class="outline" type="text">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3 [&>input]:bg-gray-200 [&>input]:rounded-md [&>input]:px-4 [&>input]:py-2">
+            <input type="text" placeholder="Name">
+            <input type="text" placeholder="Phone Number">
+            <input type="text" placeholder="Email">
+            <input type="text" placeholder="Address">            
+          </div>
+          <a class="button mt-4">Confirm details</a>
         </form>
       </section>
       <section></section>
