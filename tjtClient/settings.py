@@ -35,7 +35,7 @@ if ENVIRONMENT == 'development':
 else:
     DEBUG = False
 
-ALLOWED_HOSTS = ["localhost", "127.0.0.1",]
+ALLOWED_HOSTS = ["localhost", "127.0.0.1","tjtclient-production.up.railway.app"]
 
 INTERNAL_IPS = (
     '127.0.0.1',
@@ -165,5 +165,7 @@ STORAGES = {
 # https://docs.djangoproject.com/en/4.2/ref/settings/#default-auto-field
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
+
+CSRF_TRUSTED_ORIGINS= ["https://tjtclient-production.up.railway.app"]
 
 LOGIN_REDIRECT_URL = '/'
