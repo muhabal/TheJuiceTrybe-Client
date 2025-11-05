@@ -170,3 +170,7 @@ DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 CSRF_TRUSTED_ORIGINS= ["https://tjtclient-production.up.railway.app"]
 
 LOGIN_REDIRECT_URL = '/'
+
+# Paystack creditentials
+PAYSTACK_SECRET_KEY = env("PAYSTACK_SECRET_KEY")
+PAYSTACK_KEY = env("PAYSTACK_KEY")

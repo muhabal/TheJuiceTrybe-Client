@@ -1,5 +1,12 @@
 from django.shortcuts import render
 from django.contrib import messages
+import json
+from django.http import JsonResponse, HttpResponse
+import requests
+from django.conf import settings
+from django.views.decorators.csrf import csrf_exempt
+import hashlib
+import hmac
 
 # Create your views here.
 
@@ -11,4 +18,62 @@ def preorder(request):
   return render(request, 'store/pre-order.html')
 
 def checkout(request):
-  return render(request, 'store/checkout.html')
+  if request.method == "POST":
+    try:
+      email = request.POST["email"]
+      cartList = json.loads(request.POST.get("cart"))
+      page = json.loads(request.POST.get("page"))
+      print(cartList)
+      print(page)
+      
+      url = "https://tjtclient-production.up.railway.app/client-api/checkout-confirm/"
+      payload = {"cartList":json.dumps(cartList), "page":page}
+      print(payload)
+      response = requests.post(url=url, data= payload)
+      print(f"his is response: {response.json()}")
+      data = response.json()
+
+      # call paystack
+      data = paystackInit(email, int(data["total"])*100)
+
+    except Exception as e:
+      print(e)
+      data = str(e)
+    return JsonResponse({'data':data})
+  else:
+    return render(request, 'store/checkout.html')
+  
+def paystackInit(email,total):
+  paystack_secret_key = settings.PAYSTACK_SECRET_KEY
+  url = "https://api.paystack.co/transaction/initialize"
+  headers = {
+   "Authorization" :  f"Bearer {paystack_secret_key}",
+    "Content-Type": "application/json"
+  }
+  data = {
+    "email": f"{email}", 
+    "amount": f"{total}"
+  }
+  response = requests.post(url=url, headers=headers, json=data)
+  print(f"this is response: {response.json()}")
+  return response.json()
+
+@csrf_exempt
+def verifyPayment(request):
+  if request.method == 'POST':
+    payload = request.body
+    secret_key = settings.PAYSTACK_SECRET_KEY
+    signature = request.headers.get('x-paystack-signature')
+
+    computed_hash = hmac.new(secret_key, payload, hashlib.sha512).hexdigest()
+
+    #compare hashes
+    if computed_hash == signature:
+      # verified request
+      data = json.loads(request.body)
+      print(data)
+      return HttpResponse(status=200)
+    else:
+      return HttpResponse(status=400)
+
+  return

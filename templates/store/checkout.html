@@ -8,6 +8,7 @@
       window.location.href = '/'
     }
   </script>
+  <script src="https://js.paystack.co/v2/inline.js"></script>
 {% endblock %}
 
 
@@ -23,13 +24,14 @@
       <h2 class="font-bold !text-lg mb-4">Delivery Info</h2>
       <section>
         <form action="">
+          {% csrf_token %}
           <div class="grid grid-cols-1 md:grid-cols-2 gap-3 [&>input]:bg-gray-200 [&>input]:rounded-md [&>input]:px-4 [&>input]:py-2">
-            <input type="text" placeholder="Name">
-            <input type="text" placeholder="Phone Number">
-            <input type="text" placeholder="Email">
-            <input type="text" placeholder="Address">            
+            <input name="name" type="text" placeholder="Name">
+            <input name="phone" type="text" placeholder="Phone Number">
+            <input name="email" type="text" placeholder="Email">
+            <input name="address" type="text" placeholder="Address">            
           </div>
-          <a class="button mt-4">Confirm details</a>
+          <a id="payments" class="button mt-4">Confirm details</a>
         </form>
       </section>
       <section></section>
@@ -78,5 +80,49 @@
       </section>
     </aside>
   </content>        
+{% endblock %}
+
+{% block pagescript %}
+  <script>
+
+    const paymentBtn = document.getElementById('payments')
+    paymentBtn.addEventListener('click', (e)=>{
+      e.preventDefault();
+      var cartList;
+      var page = localStorage.getItem('page');
+      // get cart list again
+      if (localStorage.getItem('page') == 'index'){
+        cartList = JSON.parse(localStorage.getItem('cart'))
+      }else(
+        cartList =  JSON.parse(localStorage.getItem('preOrderCart'))
+      )
+
+      const form = document.querySelector('form');
+      const formData = new FormData(form)
+      formData.append("cart", JSON.stringify(cartList))
+      formData.append("page", JSON.stringify(page))
+      fetch('https://tjtclient-production.up.railway.app/checkout/',{
+        method: 'POST',
+        body: (formData),
+      })
+      .then(res => res.json())
+      .then(data => {
+        console.log(data)
+        const paymentData = data.data.data
+        const access_code = paymentData.access_code
+        const auth_url = paymentData.authorization_url
+        Payment(access_code)
+      })
+      .catch(error => {
+        console.error(error)
+      })      
+    })
+
+    const Payment = (access_code)=>{
+      const popup = new PaystackPop()
+      popup.resumeTransaction(access_code)
+    }
+
+  </script>
 {% endblock %}
 
