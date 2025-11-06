@@ -58,6 +58,8 @@ def paystackInit(email,total):
   print(f"this is response: {response.json()}")
   return response.json()
 
+
+# paystack webhook
 @csrf_exempt
 def verifyPayment(request):
   if request.method == 'POST':
@@ -76,5 +78,5 @@ def verifyPayment(request):
       return HttpResponse(status=200)
     else:
       return HttpResponse(status=400)
-
-  return
+  else:
+    return HttpResponse(status=400)
