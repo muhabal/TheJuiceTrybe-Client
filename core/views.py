@@ -65,11 +65,12 @@ def verifyPayment(request):
   if request.method == 'POST':
     payload = request.body
     secret_key = settings.PAYSTACK_SECRET_KEY
-    signature = request.headers.get('x-paystack-signature')
-    print(signature)
+    signature = request.headers.get('X-Paystack-Signature')
+    
     print(json.loads(request.body))
     computed_hash = hmac.new(secret_key, payload, hashlib.sha512).hexdigest()
-
+    print(signature)
+    print(computed_hash)
     #compare hashes
     if computed_hash == signature:
       # verified request
