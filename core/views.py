@@ -63,11 +63,11 @@ def paystackInit(email,total):
 @csrf_exempt
 def verifyPayment(request):
   if request.method == 'POST':
-
     payload = request.body
     secret_key = settings.PAYSTACK_SECRET_KEY
     signature = request.headers.get('x-paystack-signature')
-
+    print(signature)
+    print(json.loads(request.body))
     computed_hash = hmac.new(secret_key, payload, hashlib.sha512).hexdigest()
 
     #compare hashes
