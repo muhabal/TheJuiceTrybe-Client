@@ -63,7 +63,7 @@ def paystackInit(email,total):
 @csrf_exempt
 def verifyPayment(request):
   if request.method == 'POST':
-
+    print(request)
     payload = request.body
     secret_key = settings.PAYSTACK_SECRET_KEY
     signature = request.headers.get('x-paystack-signature')
