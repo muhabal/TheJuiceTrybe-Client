@@ -26,7 +26,7 @@ def checkout(request):
       print(cartList)
       print(page)
       
-      url = "https://tjtclient-production.up.railway.app/client-api/checkout-confirm/"
+      url = "https://thejuicetrybe-production.up.railway.app/client-api/checkout-confirm/"
       payload = {"cartList":json.dumps(cartList), "page":page}
       print(payload)
       response = requests.post(url=url, data= payload)
@@ -61,6 +61,7 @@ def paystackInit(email,total):
 @csrf_exempt
 def verifyPayment(request):
   if request.method == 'POST':
+
     payload = request.body
     secret_key = settings.PAYSTACK_SECRET_KEY
     signature = request.headers.get('x-paystack-signature')

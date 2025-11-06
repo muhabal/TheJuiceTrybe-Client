@@ -1,1 +1,1 @@
-web: gunicorn tjtClient.wsgi
+web: gunicorn tjtClient.wsgi --timeout 120
