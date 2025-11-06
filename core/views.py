@@ -64,7 +64,7 @@ def paystackInit(email,total):
 def verifyPayment(request):
   if request.method == 'POST':
     payload = request.body
-    secret_key = settings.PAYSTACK_SECRET_KEY
+    secret_key = settings.PAYSTACK_SECRET_KEY.encode("utf-8")
     signature = request.headers.get('X-Paystack-Signature')
     print(signature)
     # print(json.loads(request.body))
