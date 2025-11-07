@@ -162,7 +162,7 @@
       popup.resumeTransaction(access_code, {
         onSuccess: (transaction) =>{
           console.log(transaction.reference)
-          fetch('http://127.0.0.1:8001/verify-payment/', {
+          fetch('https://tjtclient-production.up.railway.app/verify-payment/', {
             method : 'POST',
             headers: {
               "Content-Type":"application/json",
