@@ -61,7 +61,7 @@ def paystackInit(email,total):
 
 # paystack webhook
 @csrf_exempt
-def verifyPayment(request):
+def paystackWebhook(request):
   if request.method == 'POST':
     payload = request.body
     secret_key = settings.PAYSTACK_SECRET_KEY.encode("utf-8")
@@ -81,3 +81,25 @@ def verifyPayment(request):
       return HttpResponse(status=400)
   else:
     return HttpResponse(status=400)
+
+def paymentVerification(request):
+  if request.method == "POST":
+    data = json.loads(request.body)
+    reference = data["reference"]
+    print(reference)
+    paystack_secret_key = settings.PAYSTACK_SECRET_KEY
+    url = f"https://api.paystack.co/transaction/verify/{reference}"
+    headers ={
+      "Authorization": f"Bearer {paystack_secret_key}"
+      }
+    response = requests.get(url=url, headers=headers)
+    payload = response.json()
+    print(payload)
+    if response.status_code == 200 and payload["status"]:
+      status = payload["data"]["status"]
+      print(status)
+      return JsonResponse({"status":status})
+    else:
+      return HttpResponse(status = 400)
+  else:
+    return HttpResponse(status = 400)

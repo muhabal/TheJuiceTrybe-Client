@@ -209,8 +209,12 @@ const updateItem = ()=>{
         }
       }
       // update the cart list and append the quantity to the div
-      cartItem.quantity = quantity
+      cartList[`${id}-${size}`].quantity = quantity
+      console.log(cartList)
       button.parentElement.querySelector('span').innerHTML = quantity
+      //save list in local storage
+      localStorage.setItem('cart', JSON.stringify(cartList))
+      localStorage.setItem('cart-total', JSON.stringify(cartTotals))
       updateTotal(quantity, price, item)
     })
   })
