@@ -181,7 +181,7 @@ const updateItem = ()=>{
         }
       }
       // update the cart list and append the quantity to the div
-      cartItem.quantity = quantity
+      preOrderList[`${id}-${size}`].quantity = quantity
       button.parentElement.querySelector('span').innerHTML = quantity
       updateTotal(quantity, price, item)
     })
