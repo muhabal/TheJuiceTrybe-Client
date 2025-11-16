@@ -25,6 +25,52 @@
         </search>
       </section>
       <section id="products-container" class="grid grid-cols-2 md:grid-cols-3 gap-5 font1 product-card">
+        
+        {% for key,inner_dict in products.items %}
+        <product data-origin-key="{{ key }}" x-data="{large:false,
+        availability: {{inner_dict.stock.25cl}}, toggle() {this.large = !this.large},
+        
+        init(){
+          this.$watch('large', () =>{
+            this.availability = $el.dataset.stock
+          })
+        }
+        
+        }"
+        x-bind:data-id="large ? {{inner_dict.id.50cl}} : {{inner_dict.id.25cl}}" x-bind:data-stock="large ? {{inner_dict.stock.50cl}} : {{inner_dict.stock.25cl}}" class="">
+          <figure>
+            <img class="" src="static/images/JuiceTrybe.png" alt="">
+          </figure>
+          <div class="">
+            <h2 class="mb-2">{{inner_dict.name }}</h2>
+            <span>Options: 2sizes</span>
+            <span x-show="!large">{{inner_dict.month_sale.25cl }} sold this month</span>
+            <span x-show="large">{{inner_dict.month_sale.50cl }} sold this month</span>
+            <h2 x-show="!large">₦{{inner_dict.price.25cl }}</h2>
+            <h2 x-show="large">₦{{inner_dict.price.50cl }}</h2>
+            <div class="text-sm mt-4">
+              <span x-show="availability == 0" class="text-red-400">*Out of stock</span> 
+              <div>
+                <div x-show="availability > 0" class="flex justify-between mb-4">
+                  <span>Choose Quantity</span>
+                  <input class="w-12 outline rounded-md text-center shadow" type="number">                  
+                </div>
+                <div class="flex justify-between">
+                  <span>select size</span>
+                  <select @change="toggle" class="cursor-pointer" name="" id="">
+                    <option value="25cl">25cl</option>
+                    <option value="50cl">50cl</option>
+                  </select>
+                </div>    
+              </div>
+            </div>
+          </div>
+          <div x-show="availability > 0" x-bind:data-size-id="large ? '50cl' : '25cl'"  class="flex justify-center" data-button-id={{key}}>
+            <a class="button text-sm">Add to Cart</a>
+          </div>
+        </product>   
+        {% endfor %}
+          
       </section>
     </main>
     <aside class="card col-span-full h-fit md:col-span-1 mx-[5%] md:mx-0 pt-4 px-2">

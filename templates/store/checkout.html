@@ -118,23 +118,22 @@
 
   <script>
 
+    var cartList;
+    var page = localStorage.getItem('page');
+    // get cart list again
+    if (localStorage.getItem('page') == 'index'){
+      cartList = JSON.parse(localStorage.getItem('cart'))
+    }else(
+      cartList =  JSON.parse(localStorage.getItem('preOrderCart'))
+    )
     const paymentBtn = document.getElementById('payments')
     paymentBtn.addEventListener('click', (e)=>{
       e.preventDefault();
-      var cartList;
-      var page = localStorage.getItem('page');
-      // get cart list again
-      if (localStorage.getItem('page') == 'index'){
-        cartList = JSON.parse(localStorage.getItem('cart'))
-      }else(
-        cartList =  JSON.parse(localStorage.getItem('preOrderCart'))
-      )
-
       const form = document.querySelector('form');
       const formData = new FormData(form)
       formData.append("cart", JSON.stringify(cartList))
       formData.append("page", JSON.stringify(page))
-      fetch('https://tjtclient-production.up.railway.app/checkout/',{
+      fetch('http://127.0.0.1:8001/checkout/',{
         method: 'POST',
         body: (formData),
       })
@@ -162,13 +161,17 @@
       popup.resumeTransaction(access_code, {
         onSuccess: (transaction) =>{
           console.log(transaction.reference)
-          fetch('https://tjtclient-production.up.railway.app/verify-payment/', {
+          const form = document.querySelector('form');
+          const formData = new FormData(form)
+          formData.append("cart", JSON.stringify(cartList))
+          formData.append("reference", JSON.stringify(transaction.reference))
+          console.log(form)
+          fetch('http://127.0.0.1:8001/payment/verify-payment/',{
             method : 'POST',
             headers: {
-              "Content-Type":"application/json",
               'X-CSRFToken':getCSRF()
             },
-            body: JSON.stringify({'reference':transaction.reference}),
+            body: (formData),
           })
           .then(res => res.json())
           .then(data => {

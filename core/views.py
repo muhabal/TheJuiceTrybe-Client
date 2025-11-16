@@ -5,14 +5,23 @@ from django.http import JsonResponse, HttpResponse
 import requests
 from django.conf import settings
 from django.views.decorators.csrf import csrf_exempt
-import hashlib
-import hmac
+from payment.views import paystackInit
+from .models import *
 
 # Create your views here.
 
 def index(request):
   print(request.user.username)
-  return render(request, 'store/home.html')
+  products = Product.objects.all()
+  url = "https://thejuicetrybe-production.up.railway.app/client-api/products/"
+  response = requests.get(url=url)
+  data = response.json()
+  products, origin_keys = customProductList(data)
+  context = {
+    "products": products,
+    "origin_keys": origin_keys
+  }
+  return render(request, 'store/home.html', context)
 
 def preorder(request):
   return render(request, 'store/pre-order.html')
@@ -23,14 +32,14 @@ def checkout(request):
       email = request.POST["email"]
       cartList = json.loads(request.POST.get("cart"))
       page = json.loads(request.POST.get("page"))
-      print(cartList)
-      print(page)
+      # print(cartList)
+      # print(page)
       
       url = "https://thejuicetrybe-production.up.railway.app/client-api/checkout-confirm/"
       payload = {"cartList":json.dumps(cartList), "page":page}
-      print(payload)
+      # print(payload)
       response = requests.post(url=url, data= payload)
-      print(f"his is response: {response.json()}")
+      # print(f"his is response: {response.json()}")
       data = response.json()
 
       # call paystack
@@ -43,63 +52,49 @@ def checkout(request):
   else:
     return render(request, 'store/checkout.html')
   
-def paystackInit(email,total):
-  paystack_secret_key = settings.PAYSTACK_SECRET_KEY
-  url = "https://api.paystack.co/transaction/initialize"
-  headers = {
-   "Authorization" :  f"Bearer {paystack_secret_key}",
-    "Content-Type": "application/json"
-  }
-  data = {
-    "email": f"{email}", 
-    "amount": f"{total}"
-  }
-  response = requests.post(url=url, headers=headers, json=data)
-  print(f"this is response: {response.json()}")
-  return response.json()
-
-
-# paystack webhook
-@csrf_exempt
-def paystackWebhook(request):
-  if request.method == 'POST':
-    payload = request.body
-    secret_key = settings.PAYSTACK_SECRET_KEY.encode("utf-8")
-    signature = request.headers.get('X-Paystack-Signature')
-    print(signature)
-    # print(json.loads(request.body))
-    computed_hash = hmac.new(secret_key, payload, hashlib.sha512).hexdigest()
+def customProductList(data):
+  products = {}
+  for item in data:
+    item_name = str(item["name"])
+    words = item_name.split(' ')
+    name = ''
+    counter = 0
     
-    print(computed_hash)
-    #compare hashes
-    if computed_hash == signature:
-      # verified request
-      data = json.loads(request.body)
-      print(data)
-      return HttpResponse(status=200)
-    else:
-      return HttpResponse(status=400)
-  else:
-    return HttpResponse(status=400)
+    while counter <= len(words)-2:
+      name = name + ' ' + words[counter]
+      counter += 1
+      name = name.lstrip()
+    
+    if name == 'Tigernut':
+      name = 'Creamy'
+    id = {"25cl":0, "50cl":1}
+    try:
+      if '50cl' in item_name:
+        for key,value in products.items():
+          if name == value["name"]:
+            products[key]['price']['50cl'] = item["price"]
+            products[key]['stock']['50cl'] = item["stock"]
+            products[key]['month_sale']['50cl'] = item["total_sold"]
+      else:
+        price = {"25cl":item["price"]}
+        stock = {"25cl":item["stock"]}
+        month_sale = {"25cl":item["total_sold"]}
+        products[data.index(item)] = {"name":name,"price":price, "stock": stock, "month_sale":month_sale, "id":id}        
+    except Exception as e:
+      print(str(e))
+  # print(products)
+  origin_keys = []
+  i = 0
+  while i <= (len(data)/2)-1:
+    origin_keys.append(i)
+    i += 1
+  return products, origin_keys
 
-def paymentVerification(request):
-  if request.method == "POST":
-    data = json.loads(request.body)
-    reference = data["reference"]
-    print(reference)
-    paystack_secret_key = settings.PAYSTACK_SECRET_KEY
-    url = f"https://api.paystack.co/transaction/verify/{reference}"
-    headers ={
-      "Authorization": f"Bearer {paystack_secret_key}"
-      }
-    response = requests.get(url=url, headers=headers)
-    payload = response.json()
-    print(payload)
-    if response.status_code == 200 and payload["status"]:
-      status = payload["data"]["status"]
-      print(status)
-      return JsonResponse({"status":status})
-    else:
-      return HttpResponse(status = 400)
-  else:
-    return HttpResponse(status = 400)
+def receipt(request, pk):
+  order = Order.objects.get(order_id=pk)
+  orderitems = order.items.all()
+  context = {
+    'order':order,
+    'items':orderitems
+  }
+  return render(request, 'receipt/receipt.html', context)

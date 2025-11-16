@@ -1,0 +1,446 @@
+{% load static %}
+{% load receipt_tags %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Receipt</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nanum+Gothic&family=Roboto:ital,wght@0,100..900;1,100..900&family=Montserrat+Alternates:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js" integrity="sha512-BNaRQnYJYiPSqHHDb58B0yaPfCu+Wgds8Gp/gU33kqBtgNS4tSPHuGibyoeqMV/TJlSKda6FXzoEyYGjTe+vXA==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+
+  <style>
+    .receipt-container{
+    display: flex;
+    flex-direction: column;
+    max-width: 600px;
+    background-color: white;
+    }
+
+    body{
+      font-family: Montserrat alternates, sans-serif;
+      margin: 0;
+      background-color: rgb(231, 231, 231);  
+      display: flex;
+      justify-content: center;
+    }
+    /* .receipt-container.show{
+      display: flex;
+    } */
+
+    .receipt-block{
+      max-width: 100%;
+      padding-left: 4.5rem;
+      padding-top: 4.5rem;  
+      position: relative;
+    }
+
+    .header-block{
+      display: flex;
+      flex-direction: row;
+      justify-content: space-evenly;
+      font-size: .8rem;
+      margin-block-end: 1rem;
+    }
+
+    .logo-block{
+      height: 10rem;
+      padding-right: 1rem;
+    }
+
+    .logo-block img{
+      height: 100%;
+    }
+
+    .trash-icon, .call-icon, .location-icon{
+      height: 1.5rem;
+    }
+
+    .client{  
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      line-height: 5px;
+    }
+
+    .address{
+      line-height: .8rem;
+    }
+
+    .order-details-block{
+      display: flex;
+      justify-content: space-between;
+      flex-grow: 1;
+    }
+
+    .invoice-sign{
+      background-color: black;
+      padding:.8rem .3rem;
+    }
+
+    .order-table{
+      border-collapse: collapse;
+      margin-left: .5rem;
+    }
+
+    .tab-header{
+      color: white;
+      padding: 2em;
+      font-size: .7rem;
+    }
+
+    .table-heading{
+      background-color: black;
+    }
+
+    .tab-item{
+      font-size: .7rem;
+      padding-top: 1em;
+    }
+
+    .item-num{
+      display: flex;
+      justify-content: center;
+    }
+
+    .item-name{
+      padding-right: .5em;
+    }
+
+    .total-cost-block{
+      display: grid;
+      grid-template-columns: auto 1fr;
+      column-gap: 2rem;
+    }
+
+    .bank-info{
+      font-size: .8rem;
+      margin-block-start: 4rem;
+    }
+
+    .total-info{
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: self-start;
+    }
+
+    .total-values{
+      font-size: 1rem;
+      font-weight: 600;
+      padding-right: .5em;
+    }
+
+    .total-params{
+      display: flex;
+      flex-direction: column;
+      font-size: .8rem;
+      font-weight: 500;
+    }
+
+    .total-params,.total-values{
+      margin-block-end: 0;
+      margin-block-start: 0;
+    }
+
+    .markers{
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      column-gap: 1rem;
+      align-items: self-end;
+      padding-bottom: 8rem;
+    }
+
+    .invoice-date-block{
+      display: flex;
+      font-size: .7rem;
+      color: white;
+      align-items: center;
+      background-color: rgba(45, 55, 67, 1);  
+      padding-left: 1rem;
+      height: fit-content;
+      padding: 2rem auto 2rem 1rem;
+    }
+
+    .invoice-no{
+      padding-right: 1em;
+    }
+
+    .ceo-signature{
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-block-start: 2rem;
+      line-height: .1rem;
+      font-size: .8rem;
+    }
+
+    .sign-line{
+      width: 10rem;
+      border-width: 1px;
+      border-color:  black;
+    }
+
+    .sign{
+      height: 3rem;
+    }
+
+    .sign-icon{
+      height: 100%;
+    }
+
+    .footer{
+      display: flex;
+      margin-block-start: 3rem;
+      flex-direction: row;
+      justify-content: space-evenly;
+      align-items: center;
+      background-color: rgba(45, 55, 67, 1);
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      right: 0;
+      padding: 1.5em;
+      font-size: .8rem;
+      color: white;
+    }
+
+    .footer div{
+      display: flex;
+      align-items: center;
+    }
+
+    .footer div p{
+      padding-left: .8em;
+    }
+
+    .print-receipt, .record{
+      margin-block-start: .5rem;
+      display: flex;
+      justify-content: right;
+      padding-left: .8em;
+      padding-right: .8em;
+      font-weight: 600;
+    }
+
+    .print-button, .record-button{
+      font-family: Montserrat alternates, sans-serif;
+      padding: 1rem 2.5rem;
+      border: none;
+      outline: none;
+      color: #FFF;
+      cursor: pointer;
+      position: relative;
+      z-index: 0;
+      border-radius: 0.8rem;
+      font-size: .8rem;
+    }
+
+    .record-button ::after{
+      background-color: #000;
+    }
+
+    .print-button::after, .record-button::after{
+      content: "";
+      z-index: -1;
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      background-color: #333;
+      left: 0;
+      top: 0;
+      border-radius: 0.9rem
+    }
+
+    .print-button::before, .record-button::before{
+      content: "";
+      background: linear-gradient(45deg, #272424, #575656, #91908b, #b4b6b3, #00ffd5, #272424, #ff00c8,
+      #df7676);
+      position: absolute;
+      top: -2px;
+      left: -2px;
+      background-size: 600%;
+      z-index: -1;
+      width: calc(100% + 4px);
+      height: calc(100% + 4px);
+      filter: blur(8px);
+      animation: glowing 20s linear infinite;
+      transition: opacity .3s ease-in-out;
+      border-radius: 10px;
+      opacity: 0;
+    }
+
+    @keyframes glowing{
+      0% {background-position: 0 0;}
+      50% {background-position: 400% 0;}
+      100% {background-position: 0 0;}
+    }
+
+    /* hover effect */
+    .print-button:hover::before, .record-button:hover::before{
+      opacity: 1;
+    }
+
+    .print-button:active::after, .record-button:active::after{
+      background: transparent;
+    }
+
+    .print-button:active, .record-button:active{
+      color: #000;
+      font-weight: bold;
+    }
+
+
+
+    @media(max-width: 500px) {
+
+      .order-details{
+        padding-left: .3rem;
+      }
+
+      .tab-header{
+        font-size: .7rem;
+      }
+
+      .tab-item{
+        text-wrap: wrap;
+      }
+
+      .receipt-block{
+        padding-left: 1.5rem;
+      }
+    }
+
+  </style>
+</head>
+<body>
+<main>
+    <div class="invoice receipt-container">
+      <div class="receipt-block" id="my-node">
+        <!--header with logo and customer details-->
+        <div class="header-block">
+          <div class="logo-block">
+            <img class="trybe-logo" src="{% static 'images/tjt_logo_2.png' %}" alt="">
+          </div>
+          <div class="client">
+            <p class="client-details client-name">{{order.client}}</p>
+            <p class="client-details mobile-phone">{{order.email}}</p>
+            <p class="client-details address">whaever</p>          
+          </div>
+        </div>
+
+        <!--order details-->
+        <div class="order-details-block">
+          <div class="invoice-block">
+              <div class="invoice-sign">
+                <img class="invoice-icon" src="{% static 'images/INVOICE.png' %}" alt="">
+              </div>
+          </div>
+          <div class="order-details">
+            <table class="order-table">
+              <thead class="table-heading">
+                <tr class="header-row">
+                  <th class="table-headers lead-header"><div class="tab-header">DESC</div></th>
+                  <th class="table-headers mid-header"><div class="tab-header">QTY</div></th>
+                  <th class="table-headers mid-header"><div class="tab-header">PRICE (₦)</div></th>
+                  <th class="table-headers right-header"><div class="tab-header">TOTAL (₦)</div></th>
+                </tr>
+              </thead>
+              <tbody class="invoice-row">
+                
+                {% for item in items %}
+                <tr>              
+                  <td class="table-content lead-content"><div class="tab-item item-name">{{item.product.name}}</div></td>
+                  <td class="table-content mid-content"><div class="tab-item item-num">{{item.quantity}}</div></td>
+                  <td class="table-content mid-content"><div class="tab-item item-num">{{item.product.price}}</div></td>
+                  <td class="table-content right-content"><div class="tab-item item-num">{{item.get_total}}</div></td>                
+                </tr>                    
+                {% endfor %}
+                  
+             
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!--total cost of order-->
+        <div class="total-cost-block">
+          <div class="bank-info">
+            <p>Bank: Wema</p>
+            <p>Account Name: Huraira Muhammed</p>
+            <p>Account Number: 0251530864</p>
+          </div>
+          <div class="total-info"><!--flex-->
+            <table>
+              <tbody class="total-tab-invoice">
+                <tr>
+                  <td>
+                    <p class="total-params applied-discount">TOTAL (₦): </p>
+                  </td>
+                  <td>
+                    <p class="cost-value total-values">${{order.get_total_cost}}</p>
+                  </td>
+                </tr>               
+              </tbody>
+            </table>
+          </div> 
+        </div>
+
+        <!--invoice no, date and sign-->
+        <div class="markers">
+          <div class="invoice-date-block">
+            <div class="invoice-no">
+              <p class="marker-heading">Invoice No:</p>
+              <p class="number">{{ order.order_id|invoice_no }}</p>
+            </div>
+            <div class="invoice-date">
+              <p class="marker-heading">Invoice Date:</p>
+              <p class="date">2 June, 2025</p>
+            </div>
+          </div>
+          <div class="ceo-signature">
+            <div class="sign">
+              <img class="sign-icon" src="{% static 'images/tjt_sign.png' %}" alt="">
+            </div>
+            <hr class="sign-line">
+            <p class="ceo-name">
+              Huraira Muhammed
+            </p>
+            <p class="ceo">Company CEO</p>
+          </div>
+        </div>
+        
+        <!--receipt footer-->
+        <div class="footer">
+          <div class="contact">
+            <div class="contact-call">
+              <img class="call-icon" src="{% static 'icons/phone-call-icon.png' %}" alt="">
+            </div>
+            <p>+234 915 556 2972</p>
+          </div>
+          <div class="location">
+            <div class="location-sign">
+              <img class="location-icon" src="{% static 'icons/location.png' %}" alt="">
+            </div>
+            <p>Gembu Crescent, Area 11 Garki 2, Abuja.</p>
+          </div>
+        </div>
+      </div>  
+
+      <!--print receipt button-->
+      <!-- <div class="print-receipt" id="capture">
+        <button class="print-button">PRINT INVOICE</button>
+      </div> -->
+
+      <!--Record order button-->
+      <!-- <div class="record">
+        <button id="record-order" class="record-button">RECORD ORDER</button>
+      </div> -->
+    </div>
+
+</main>
+
+</body>
+</html>

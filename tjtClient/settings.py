@@ -57,6 +57,7 @@ INSTALLED_APPS = [
     'allauth.socialaccount',
     'core',
     'accounts',
+    'payment',
 ]
 
 SITE_ID = 1
@@ -156,8 +157,14 @@ STATICFILES_DIRS = [os.path.join(BASE_DIR, 'static'),]
 
 STATIC_ROOT = os.path.join(BASE_DIR, 'staticfiles')
 
+MEDIA_URL = '/media/'
+MEDIA_ROOT = BASE_DIR / 'media'
+
 # Whitenoise settings for serving static files in production 
 STORAGES = {
+    "default": {
+        "BACKEND": "django.core.files.storage.FileSystemStorage", # or your specific django-storages backend
+    },
     'staticfiles': {
         'BACKEND': 'whitenoise.storage.CompressedManifestStaticFilesStorage',
     },
@@ -169,8 +176,25 @@ DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
 CSRF_TRUSTED_ORIGINS= ["https://tjtclient-production.up.railway.app"]
 
+# if ENVIRONMENT == 'production' or POSTGRES_LOCALLY == True:
+EMAIL_BACKEND = 'django.core.mail.backends.smtp.EmailBackend'
+EMAIL_HOST = 'smtp.gmail.com'
+EMAIL_HOST_USER = env('EMAIL_ADDRESS')
+EMAIL_HOST_PASSWORD = env('EMAIL_HOST_PASSWORD')
+EMAIL_PORT = 587
+EMAIL_USE_TLS = True
+DEFAULT_FROM_EMAIL = env('EMAIL_ADDRESS')
+ACCOUNT_EMAIL_SUBJECT_PREFIX = ''
+# else:
+#     EMAIL_BACKEND = 'django.core.mail.backends.console.EmailBackend'
+
 LOGIN_REDIRECT_URL = '/'
 
 # Paystack creditentials
 PAYSTACK_SECRET_KEY = env("PAYSTACK_SECRET_KEY")
 PAYSTACK_KEY = env("PAYSTACK_KEY")
+
+# celery config
+CELERY_BROKER_URL = env('REDIS_URL')
+CELERY_BROKER_CONNECTION_RETRY_ON_STARTUP = True
+

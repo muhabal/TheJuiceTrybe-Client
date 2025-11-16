@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>receipt</title>
+</head>
+<body>
+  <table class="order-table">
+    <thead class="table-heading">
+      <tr class="header-row">
+        <th class="table-headers lead-header"><div class="tab-header">DESC</div></th>
+        <th class="table-headers mid-header"><div class="tab-header">QTY</div></th>
+        <th class="table-headers mid-header"><div class="tab-header">PRICE (₦)</div></th>
+        <th class="table-headers right-header"><div class="tab-header">TOTAL (₦)</div></th>
+      </tr>
+    </thead>
+    <tbody class="invoice-row">
+      
+      {% for item in items %}
+      <tr>              
+        <td class="table-content lead-content"><div class="tab-item item-name">{{item.product.name}}</div></td>
+        <td class="table-content mid-content"><div class="tab-item item-num">{{item.quantity}}</div></td>
+        <td class="table-content mid-content"><div class="tab-item item-num">{{item.product.price}}</div></td>
+        <td class="table-content right-content"><div class="tab-item item-num">{{item.get_total}}</div></td>                
+      </tr>                    
+      {% endfor %}
+        
+    
+    </tbody>
+  </table>
+
+  <table>
+    <tbody class="total-tab-invoice">
+      <tr>
+        <td>
+          <p class="total-params applied-discount">TOTAL (₦): </p>
+        </td>
+        <td>
+          <p class="cost-value total-values">${{order.get_total_cost}}</p>
+        </td>
+      </tr>               
+    </tbody>
+  </table>    
+
+  <div>
+    <span>You can find the full receipt by clicking<a href="">Receipt</a></span>
+  </div>
+</body>
+</html>
+  
