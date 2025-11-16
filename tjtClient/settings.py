@@ -190,6 +190,19 @@ else:
 
 LOGIN_REDIRECT_URL = '/'
 
+#configure redis
+
+CACHES = {
+    'default': {
+        'BACKEND': 'django_redis.cache.RedisCache',
+        'LOCATION':env('REDIS_URL'),
+        'OPTIONS':{
+            'CLIENT_CLASS': 'django_redis.client.DefaultClient',
+        }
+    }
+}
+
+
 # Paystack creditentials
 PAYSTACK_SECRET_KEY = env("PAYSTACK_SECRET_KEY")
 PAYSTACK_KEY = env("PAYSTACK_KEY")

@@ -25,26 +25,26 @@ def create_order(name, email,address, cart):
 
 @shared_task(name='send_email')
 def send_confirmationEmail(email,name,address,order):
-  # api_key=os.environ['RESEND_API_KEY']
-  # orderitems = order.items.all()
-  # context = {
-  #   'name': name,
-  #   'items': orderitems,
-  #   'address':address,
-  #   'order':order
-  # }
-  # subject = "Your JuiceTrybe Order Receipt"
-  # body = render_to_string('receipt/email_receipt.html', context)
+  api_key=os.environ['RESEND_API_KEY']
+  orderitems = order.items.all()
+  context = {
+    'name': name,
+    'items': orderitems,
+    'address':address,
+    'order':order
+  }
+  subject = "Your JuiceTrybe Order Receipt"
+  body = render_to_string('receipt/email_receipt.html', context)
 
-  # from_email = "<onboarding@resend.dev>"
-  # to_email = ['muhabalbako@gmail.com']
+  from_email = "<onboarding@resend.dev>"
+  to_email = ['muhabalbako@gmail.com']
   # email = EmailMessage(subject, body, from_email=settings.EMAIL_HOST_USER, to=[email])
   # email.content_subtype = "html"
-  # params: resend.Emails.SendParams = {
-  #   "from": f"The JuiceTrybe {from_email}",
-  #   "to": to_email,
-  #   "subject": subject,
-  #   "html": body,
-  # }
-  # email = resend.Emails.send(params)
+  params: resend.Emails.SendParams = {
+    "from": f"The JuiceTrybe {from_email}",
+    "to": to_email,
+    "subject": subject,
+    "html": body,
+  }
+  email = resend.Emails.send(params)
   return "email has been sent"
