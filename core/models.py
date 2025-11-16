@@ -4,7 +4,7 @@ import uuid
 # Create your models here.
 
 class Product(models.Model):
-  name = models.CharField(max_length=20)
+  name = models.CharField(max_length=50)
   price = models.IntegerField()
   stock= models.IntegerField(blank=True)
   image = models.ImageField(upload_to='product_images')
@@ -20,8 +20,8 @@ class Order(models.Model):
     (completed, 'Completed')
   ]
 
-  client = models.CharField(max_length=20)
-  email = models.EmailField(max_length=20)
+  client = models.CharField(max_length=50)
+  email = models.EmailField(max_length=50)
   address = models.EmailField(max_length=50, default = '')
   status = models.CharField(choices=STATUS_CHOICES, default=pending)
   order_id = models.UUIDField(primary_key = True, default = uuid.uuid4)
