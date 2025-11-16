@@ -29,11 +29,13 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 # SECURITY WARNING: keep the secret key used in production secret!
 SECRET_KEY = env('SECRET_KEY')
 
-if ENVIRONMENT == 'development':
+# if ENVIRONMENT == 'development':
 # SECURITY WARNING: don't run with debug turned on in production!
-    DEBUG = True # Set to False in production
-else:
-    DEBUG = False
+#     DEBUG = True # Set to False in production
+# else:
+#     DEBUG = False
+
+DEBUG = True
 
 ALLOWED_HOSTS = ["localhost", "127.0.0.1","tjtclient-production.up.railway.app"]
 
