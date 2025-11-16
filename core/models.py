@@ -22,6 +22,7 @@ class Order(models.Model):
 
   client = models.CharField(max_length=20)
   email = models.EmailField(max_length=20)
+  address = models.EmailField(max_length=50, default = '')
   status = models.CharField(choices=STATUS_CHOICES, default=pending)
   order_id = models.UUIDField(primary_key = True, default = uuid.uuid4)
 

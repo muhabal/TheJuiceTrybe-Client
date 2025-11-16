@@ -31,53 +31,53 @@ var adminProducts = data;
 var products = customProductList(adminProducts)
 console.log('order')
 
-for (let key in products){
-  const product = products[key]
-  productsContainer.innerHTML += `
-        <product data-origin-key=${key} x-data="{large:false,
-        availability: ${product.stock["25cl"]}, toggle() {this.large = !this.large},
+// for (let key in products){
+//   const product = products[key]
+//   productsContainer.innerHTML += `
+//         <product data-origin-key=${key} x-data="{large:false,
+//         availability: ${product.stock["25cl"]}, toggle() {this.large = !this.large},
         
-        init(){
-          this.$watch('large', () =>{
-            this.availability = $el.dataset.stock
-          })
-        }
+//         init(){
+//           this.$watch('large', () =>{
+//             this.availability = $el.dataset.stock
+//           })
+//         }
         
-        }"
-        x-bind:data-id="large ? ${product.id["50cl"]} : ${product.id["25cl"]}" x-bind:data-stock="large ? ${product.stock["50cl"]} : ${product.stock["25cl"]}" class="">
-          <figure>
-            <img class="" src="static/images/JuiceTrybe.png" alt="">
-          </figure>
-          <div class="">
-            <h2 class="mb-2">${product.name}</h2>
-            <span>Options: 2sizes</span>
-            <span x-show="!large">${product.month_sale['25cl']} sold this month</span>
-            <span x-show="large">${product.month_sale['50cl']} sold this month</span>
-            <h2 x-show="!large">₦${product.price['25cl']}</h2>
-            <h2 x-show="large">₦${product.price['50cl']}</h2>
-            <div class="text-sm mt-4">
-              <span x-show="availability == 0" class="text-red-400">*Out of stock</span> 
-              <div>
-                <div x-show="availability > 0" class="flex justify-between mb-4">
-                  <span>Choose Quantity</span>
-                  <input class="w-12 outline rounded-md text-center shadow" type="number">                  
-                </div>
-                <div class="flex justify-between">
-                  <span>select size</span>
-                  <select @change="toggle" class="cursor-pointer" name="" id="">
-                    <option value="25cl">25cl</option>
-                    <option value="50cl">50cl</option>
-                  </select>
-                </div>    
-              </div>
-            </div>
-          </div>
-          <div x-show="availability > 0" x-bind:data-size-id="large ? '50cl' : '25cl'"  class="flex justify-center" data-button-id=${key}>
-            <a class="button text-sm">Add to Cart</a>
-          </div>
-        </product>    
-  `
-}
+//         }"
+//         x-bind:data-id="large ? ${product.id["50cl"]} : ${product.id["25cl"]}" x-bind:data-stock="large ? ${product.stock["50cl"]} : ${product.stock["25cl"]}" class="">
+//           <figure>
+//             <img class="" src="static/images/JuiceTrybe.png" alt="">
+//           </figure>
+//           <div class="">
+//             <h2 class="mb-2">${product.name}</h2>
+//             <span>Options: 2sizes</span>
+//             <span x-show="!large">${product.month_sale['25cl']} sold this month</span>
+//             <span x-show="large">${product.month_sale['50cl']} sold this month</span>
+//             <h2 x-show="!large">₦${product.price['25cl']}</h2>
+//             <h2 x-show="large">₦${product.price['50cl']}</h2>
+//             <div class="text-sm mt-4">
+//               <span x-show="availability == 0" class="text-red-400">*Out of stock</span> 
+//               <div>
+//                 <div x-show="availability > 0" class="flex justify-between mb-4">
+//                   <span>Choose Quantity</span>
+//                   <input class="w-12 outline rounded-md text-center shadow" type="number">                  
+//                 </div>
+//                 <div class="flex justify-between">
+//                   <span>select size</span>
+//                   <select @change="toggle" class="cursor-pointer" name="" id="">
+//                     <option value="25cl">25cl</option>
+//                     <option value="50cl">50cl</option>
+//                   </select>
+//                 </div>    
+//               </div>
+//             </div>
+//           </div>
+//           <div x-show="availability > 0" x-bind:data-size-id="large ? '50cl' : '25cl'"  class="flex justify-center" data-button-id=${key}>
+//             <a class="button text-sm">Add to Cart</a>
+//           </div>
+//         </product>    
+//   `
+// }
 
 // get all the buttons
 const addBtns = productsContainer.querySelectorAll('[data-button-id]')

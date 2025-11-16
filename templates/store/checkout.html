@@ -133,7 +133,7 @@
       const formData = new FormData(form)
       formData.append("cart", JSON.stringify(cartList))
       formData.append("page", JSON.stringify(page))
-      fetch('http://127.0.0.1:8001/checkout/',{
+      fetch('https://tjtclient-production.up.railway.app/checkout/',{
         method: 'POST',
         body: (formData),
       })
@@ -166,7 +166,7 @@
           formData.append("cart", JSON.stringify(cartList))
           formData.append("reference", JSON.stringify(transaction.reference))
           console.log(form)
-          fetch('http://127.0.0.1:8001/payment/verify-payment/',{
+          fetch('https://tjtclient-production.up.railway.app/payment/verify-payment/',{
             method : 'POST',
             headers: {
               'X-CSRFToken':getCSRF()

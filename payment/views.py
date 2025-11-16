@@ -53,6 +53,7 @@ def paymentVerification(request):
     cart = json.loads(request.POST.get("cart"))
     email = request.POST["email"]
     name = request.POST["name"]
+    address = request.POST["address"]
     reference = json.loads(request.POST.get("reference"))
     paystack_secret_key = settings.PAYSTACK_SECRET_KEY
     url = f"https://api.paystack.co/transaction/verify/{reference}"
@@ -65,7 +66,7 @@ def paymentVerification(request):
       status = payload["data"]["status"]
       if status == 'success':
         print(cart)
-        create_order(name,email,cart)
+        create_order(name,email,address,cart)
       return JsonResponse({"status":status})
     else:
       return HttpResponse(status = 400)
