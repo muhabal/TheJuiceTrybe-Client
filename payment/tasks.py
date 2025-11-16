@@ -20,7 +20,7 @@ def create_order(name, email,address, cart):
       orderitem = OrderItem.objects.create(product=product, order = order, quantity = item_quantity)
     except Exception as e:
       print(str(e)) 
-  # send_confirmationEmail(email,name,address,order)     
+  send_confirmationEmail(email,name,address,order)     
   return "Order Created!"
 
 @shared_task(name='send_email')

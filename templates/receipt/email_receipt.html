@@ -5,20 +5,24 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>receipt</title>
 </head>
-<body>
+<body style="
+background-color: white;
+font-family: Georgia, 'Times New Roman', Times, serif;
+border-radius: 8px;
+">
   <table class="order-table">
     <thead class="table-heading">
-      <tr class="header-row">
+      <tr style="background-color: black;color: white;font-size: large;" class="header-row">
         <th class="table-headers lead-header"><div class="tab-header">DESC</div></th>
         <th class="table-headers mid-header"><div class="tab-header">QTY</div></th>
         <th class="table-headers mid-header"><div class="tab-header">PRICE (₦)</div></th>
         <th class="table-headers right-header"><div class="tab-header">TOTAL (₦)</div></th>
       </tr>
     </thead>
-    <tbody class="invoice-row">
+    <tbody style="font-size: medium;" class="invoice-row">
       
       {% for item in items %}
-      <tr>              
+      <tr style="text-align: center;">              
         <td class="table-content lead-content"><div class="tab-item item-name">{{item.product.name}}</div></td>
         <td class="table-content mid-content"><div class="tab-item item-num">{{item.quantity}}</div></td>
         <td class="table-content mid-content"><div class="tab-item item-num">{{item.product.price}}</div></td>
@@ -31,7 +35,7 @@
   </table>
 
   <table>
-    <tbody class="total-tab-invoice">
+    <tbody style="background-color: black;font-size: large;text-align: center;" class="total-tab-invoice">
       <tr>
         <td>
           <p class="total-params applied-discount">TOTAL (₦): </p>
@@ -44,7 +48,7 @@
   </table>    
 
   <div>
-    <span>You can find the full receipt by clicking<a href="https://tjtclient-production.up.railway.app/receipt/{{order.order_id}}">Receipt</a></span>
+    <span style="font-size: large;">You can find the full receipt by clicking <a href="https://tjtclient-production.up.railway.app/receipt/{{order.order_id}}">Receipt</a></span>
   </div>
 </body>
 </html>
