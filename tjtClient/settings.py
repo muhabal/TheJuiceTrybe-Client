@@ -58,11 +58,14 @@ INSTALLED_APPS = [
     'core',
     'accounts',
     'payment',
+    'rest_framework',
+    'corsheaders',
 ]
 
 SITE_ID = 1
 
 MIDDLEWARE = [
+    'corsheaders.middleware.CorsMiddleware',
     'django.middleware.security.SecurityMiddleware',
     'whitenoise.middleware.WhiteNoiseMiddleware',  # For serving static files in production
     'django.contrib.sessions.middleware.SessionMiddleware',
@@ -202,6 +205,9 @@ CACHES = {
     }
 }
 
+CORS_ALLOWED_ORIGINS = [
+  'http://127.0.0.1:8001', 'https://thejuicetrybe-production.up.railway.app'
+]
 
 # Paystack creditentials
 PAYSTACK_SECRET_KEY = env("PAYSTACK_SECRET_KEY")

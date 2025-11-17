@@ -7,7 +7,8 @@ from django.conf import settings
 from django.views.decorators.csrf import csrf_exempt
 from payment.views import paystackInit
 from .models import *
-
+from rest_framework import generics
+from .serializers import OrderSerializer
 # Create your views here.
 
 def index(request):
@@ -98,3 +99,7 @@ def receipt(request, pk):
     'items':orderitems
   }
   return render(request, 'receipt/receipt.html', context)
+
+class OrderListAPIView(generics.ListAPIView):
+  queryset = Order.objects.prefetch_related('items__product')
+  serializer_class = OrderSerializer

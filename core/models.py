@@ -1,5 +1,6 @@
 from django.db import models
 import uuid
+from datetime import datetime
 
 # Create your models here.
 
@@ -25,6 +26,7 @@ class Order(models.Model):
   address = models.EmailField(max_length=50, default = '')
   status = models.CharField(choices=STATUS_CHOICES, default=pending)
   order_id = models.UUIDField(primary_key = True, default = uuid.uuid4)
+  created_at = models.DateTimeField(auto_now_add=True, blank=True, null=True)
 
   def __str__(self):
     return f"{self.client}-{self.order_id}"

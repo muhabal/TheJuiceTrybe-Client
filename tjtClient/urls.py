@@ -18,11 +18,13 @@ from django.contrib import admin
 from django.urls import path, include
 from django.conf import settings
 from django.conf.urls.static import static
+from core.views import OrderListAPIView
 
 urlpatterns = [
     path('admin/', include('admin_honeypot.urls', namespace='admin_honeypot')),
     path('theboss/', admin.site.urls),
     path('', include('core.urls')),
+    path('orders/', OrderListAPIView.as_view()),
     path('account/', include('accounts.urls')),
     path('accounts/', include('allauth.urls')),
     path('payment/', include('payment.urls')),
