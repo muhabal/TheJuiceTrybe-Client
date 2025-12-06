@@ -2,6 +2,23 @@ from rest_framework import serializers
 from .models import OrderItem, Product, Order
 
 
+class ProductsSerializer(serializers.ModelSerializer):
+  total_sold = serializers.SerializerMethodField()
+
+  def get_total_sold(self, obj):
+    order_items = obj.items.all()
+    return sum(order_item.quantity for order_item in order_items)
+
+  class Meta:
+    model = Product
+    fields = (
+      'name',
+      'price',
+      'stock',
+      'total_sold'
+    )
+
+
 class OrderItemSerializer(serializers.ModelSerializer):
   product_name = serializers.CharField(source='product.name')
   product_price = serializers.IntegerField(source='product.price')

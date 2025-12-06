@@ -7,14 +7,17 @@ from django.conf import settings
 from django.views.decorators.csrf import csrf_exempt
 from payment.views import paystackInit
 from .models import *
-from rest_framework import generics
-from .serializers import OrderSerializer
+from rest_framework import generics, response
+from .serializers import OrderSerializer, ProductsSerializer
+from .utils import *
+from rest_framework.views import APIView
+
 # Create your views here.
 
 def index(request):
   print(request.user.username)
   products = Product.objects.all()
-  url = "https://thejuicetrybe-production.up.railway.app/client-api/products/"
+  url = "http://127.0.0.1:8000/products/"
   response = requests.get(url=url)
   data = response.json()
   products, origin_keys = customProductList(data)
@@ -53,44 +56,6 @@ def checkout(request):
   else:
     return render(request, 'store/checkout.html')
   
-def customProductList(data):
-  products = {}
-  for item in data:
-    item_name = str(item["name"])
-    words = item_name.split(' ')
-    name = ''
-    counter = 0
-    
-    while counter <= len(words)-2:
-      name = name + ' ' + words[counter]
-      counter += 1
-      name = name.lstrip()
-    
-    if name == 'Tigernut':
-      name = 'Creamy'
-    id = {"25cl":0, "50cl":1}
-    try:
-      if '50cl' in item_name:
-        for key,value in products.items():
-          if name == value["name"]:
-            products[key]['price']['50cl'] = item["price"]
-            products[key]['stock']['50cl'] = item["stock"]
-            products[key]['month_sale']['50cl'] = item["total_sold"]
-      else:
-        price = {"25cl":item["price"]}
-        stock = {"25cl":item["stock"]}
-        month_sale = {"25cl":item["total_sold"]}
-        products[data.index(item)] = {"name":name,"price":price, "stock": stock, "month_sale":month_sale, "id":id}        
-    except Exception as e:
-      print(str(e))
-  # print(products)
-  origin_keys = []
-  i = 0
-  while i <= (len(data)/2)-1:
-    origin_keys.append(i)
-    i += 1
-  return products, origin_keys
-
 def receipt(request, pk):
   order = Order.objects.get(order_id=pk)
   orderitems = order.items.all()
@@ -103,3 +68,47 @@ def receipt(request, pk):
 class OrderListAPIView(generics.ListAPIView):
   queryset = Order.objects.prefetch_related('items__product')
   serializer_class = OrderSerializer
+
+
+# views for handling order confirmation requests
+class ProductListView(generics.ListAPIView):
+  queryset = Product.objects.prefetch_related('items')
+  serializer_class = ProductsSerializer
+
+class ProductConfirmView(APIView):
+  def post(self, request):
+    page = request.data.get("page")
+    if str(page) == 'index':
+      cart = request.data.get("cartList")
+    else:
+      cart = request.data.get("preOrderList")
+    print(page)
+    print(type(cart))
+    if not cart:
+      return response.Response({"error":"invalid request"}, status=400)
+    else:
+      try:
+        order_total = confirmProducts(cart, page)
+        return response.Response({"total":order_total})
+      except Exception as e:
+        return response.Response({"error":str(e)})
+
+class CheckoutView(APIView):
+  def post(self, request):
+    page = request.data.get("page")
+    if str(page) == 'index':
+      cart = json.loads(request.data.get("cartList"))
+    else:
+      cart = json.loads(request.data.get("preOrderList"))
+    print(type(cart))
+    if not cart:
+      return response.Response({"error":"invalid request"}, status=400)
+    else:
+      try:
+        order_total = confirmProducts(cart, page)
+        return response.Response({"total":order_total})
+      except Exception as e:
+        return response.Response({"error":str(e)})
+
+    
+

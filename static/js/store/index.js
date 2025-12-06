@@ -26,7 +26,7 @@ try{
 // }
 
 // get products from server 
-const data = await fetch('https://thejuicetrybe-production.up.railway.app/client-api/products/').then(res => res.json())
+const data = await fetch('http://127.0.0.1:8000/products/').then(res => res.json())
 var adminProducts = data;
 var products = customProductList(adminProducts)
 console.log('order')
@@ -283,7 +283,7 @@ var page = "index"
 checkoutBtn.addEventListener('click', (e)=>{
   console.log(cartList)
   e.preventDefault();
-  fetch('https://thejuicetrybe-production.up.railway.app/client-api/products-confirm/',{
+  fetch('http://127.0.0.1:8000/products-confirm/',{
     method: 'POST',
     headers: {
       'Content-Type': 'application/json'
