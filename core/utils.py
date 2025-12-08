@@ -1,5 +1,18 @@
 from rest_framework import response
 from .models import Product
+import requests
+
+def getProducts():
+  products = Product.objects.all()
+  url = "http://127.0.0.1:8000/products/"
+  response = requests.get(url=url)
+  data = response.json()
+  products, origin_keys = customProductList(data)
+  context = {
+    "products": products,
+    "origin_keys": origin_keys
+  }
+  return context
 
 def customProductList(data):
   products = {}

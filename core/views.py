@@ -16,19 +16,14 @@ from rest_framework.views import APIView
 
 def index(request):
   print(request.user.username)
-  products = Product.objects.all()
-  url = "http://127.0.0.1:8000/products/"
-  response = requests.get(url=url)
-  data = response.json()
-  products, origin_keys = customProductList(data)
-  context = {
-    "products": products,
-    "origin_keys": origin_keys
-  }
+  context = getProducts()
   return render(request, 'store/home.html', context)
 
 def preorder(request):
-  return render(request, 'store/pre-order.html')
+  print(request.user.username)
+  context = getProducts()
+  print(context)
+  return render(request, 'store/pre-order.html', context)
 
 def checkout(request):
   if request.method == "POST":
@@ -39,7 +34,7 @@ def checkout(request):
       # print(cartList)
       # print(page)
       
-      url = "https://thejuicetrybe-production.up.railway.app/client-api/checkout-confirm/"
+      url = "http://127.0.0.1:8000/checkout-confirm/"
       payload = {"cartList":json.dumps(cartList), "page":page}
       # print(payload)
       response = requests.post(url=url, data= payload)
@@ -96,10 +91,11 @@ class ProductConfirmView(APIView):
 class CheckoutView(APIView):
   def post(self, request):
     page = request.data.get("page")
-    if str(page) == 'index':
-      cart = json.loads(request.data.get("cartList"))
-    else:
-      cart = json.loads(request.data.get("preOrderList"))
+    # if str(page) == 'index':
+    #   cart = json.loads(request.data.get("cartList"))
+    # else:
+    #   cart = json.loads(request.data.get("preOrderList"))
+    cart = json.loads(request.data.get("cartList"))
     print(type(cart))
     if not cart:
       return response.Response({"error":"invalid request"}, status=400)

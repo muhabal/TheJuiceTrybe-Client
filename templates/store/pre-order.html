@@ -96,6 +96,38 @@
   <content class="grid grid-cols-3 max-w-7xl mt-5 mx-auto">
     <main class="card mx-[5%] md:mr-[5%] col-span-full md:col-span-2 p-5">
       <section id="products-container" class="[&>div]:mb-4">
+        {% for key,inner_dict in products.items %}
+        <div data-origin-key="{{ key }}" 
+          x-data="{large:false, toggle() {this.large = !this.large}}" x-bind:data-id="large ? {{inner_dict.id.50cl}} : {{inner_dict.id.25cl}}"        
+            class="product-card gap-5 md:gap-2">
+          <figure>
+            <img class="max-h-35 md:max-h-30" src="{% static 'images/JuiceTrybe.png' %}" alt="">
+          </figure>
+          <div class="flex flex-col md:flex-row items-top gap-2 md:gap-5 [&>div>h2]:!text-sm [&>div>h2]:!font-semibold">
+            <div>
+              <h2>{{inner_dict.name }}</h2>
+              <span class="text-sm hidden md:inline ">Options: 2sizes</span>
+              <h2 x-show="!large">₦{{inner_dict.price.25cl }}</h2>
+              <h2 x-show="large">₦{{inner_dict.price.50cl }}</h2>           
+            </div>
+            <div>
+              <h2>Size</h2>
+              <select @change="toggle" class="shadow-md text-sm rounded-md max-w-15 cursor-pointer" name="size" id="size">
+                <option value="25cl">25cl</option>
+                <option value="50cl">50cl</option>
+              </select>
+            </div>            
+            <div class="">
+              <h2>Qty</h2>
+              <input placeholder="0" class="shadow-md text-sm rounded-md max-w-15 px-2" type="number">
+            </div>
+          </div>
+          <div x-bind:data-size-id="large ? '50cl' : '25cl'" data-button-id={{key}}>
+            <a class="button !text-xs md:!text-sm">Add to Cart</a>
+          </div>
+        </div>          
+        {% endfor %}
+
       </section>
     </main>
     <aside class="card col-span-full h-fit md:col-span-1 mx-[5%] md:mx-0 pt-4 px-2">
@@ -158,6 +190,7 @@
       <a id="checkout" class="button !hidden">Checkout</a>
     </aside>
   </content>
+  {{ test|json_script:"test" }}
 {% endblock %}
 
 {% block pagescript %}

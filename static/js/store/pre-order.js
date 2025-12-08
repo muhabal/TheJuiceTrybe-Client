@@ -16,45 +16,45 @@ try{
 
 
 // get products from server 
-const data = await fetch('https://thejuicetrybe-production.up.railway.app/client-api/products/').then(res => res.json())
+const data = await fetch('http://127.0.0.1:8000/products/').then(res => res.json())
 var adminProducts = data;
 var products = customProductList(adminProducts)
 console.log('order')
 
-for (let key in products){
-const product = products[key]
-productsContainer.innerHTML += `
-    <div data-origin-key=${key} 
-      x-data="{large:false, toggle() {this.large = !this.large}}" x-bind:data-id="large ? ${product.id["50cl"]} : ${product.id["25cl"]}"        
-        class="product-card gap-5 md:gap-2">
-          <figure>
-            <img class="max-h-35 md:max-h-30" src="static/images/JuiceTrybe.png" alt="">
-          </figure>
-          <div class="flex flex-col md:flex-row items-top gap-2 md:gap-5 [&>div>h2]:!text-sm [&>div>h2]:!font-semibold">
-            <div>
-              <h2>${product.name}</h2>
-              <span class="text-sm hidden md:inline ">Options: 2sizes</span>
-              <h2 x-show="!large">₦${product.price['25cl']}</h2>
-              <h2 x-show="large">₦${product.price['50cl']}</h2>           
-            </div>
-            <div>
-              <h2>Size</h2>
-              <select @change="toggle" class="shadow-md text-sm rounded-md max-w-15 cursor-pointer" name="size" id="size">
-                <option value="25cl">25cl</option>
-                <option value="50cl">50cl</option>
-              </select>
-            </div>            
-            <div class="">
-              <h2>Qty</h2>
-              <input placeholder="0" class="shadow-md text-sm rounded-md max-w-15 px-2" type="number">
-            </div>
-          </div>
-          <div x-bind:data-size-id="large ? '50cl' : '25cl'" data-button-id=${key}>
-            <a class="button !text-xs md:!text-sm">Add to Cart</a>
-          </div>
-        </div>
-`  
-}
+// for (let key in products){
+// const product = products[key]
+// productsContainer.innerHTML += `
+//     <div data-origin-key=${key} 
+//       x-data="{large:false, toggle() {this.large = !this.large}}" x-bind:data-id="large ? ${product.id["50cl"]} : ${product.id["25cl"]}"        
+//         class="product-card gap-5 md:gap-2">
+//           <figure>
+//             <img class="max-h-35 md:max-h-30" src="static/images/JuiceTrybe.png" alt="">
+//           </figure>
+//           <div class="flex flex-col md:flex-row items-top gap-2 md:gap-5 [&>div>h2]:!text-sm [&>div>h2]:!font-semibold">
+//             <div>
+//               <h2>${product.name}</h2>
+//               <span class="text-sm hidden md:inline ">Options: 2sizes</span>
+//               <h2 x-show="!large">₦${product.price['25cl']}</h2>
+//               <h2 x-show="large">₦${product.price['50cl']}</h2>           
+//             </div>
+//             <div>
+//               <h2>Size</h2>
+//               <select @change="toggle" class="shadow-md text-sm rounded-md max-w-15 cursor-pointer" name="size" id="size">
+//                 <option value="25cl">25cl</option>
+//                 <option value="50cl">50cl</option>
+//               </select>
+//             </div>            
+//             <div class="">
+//               <h2>Qty</h2>
+//               <input placeholder="0" class="shadow-md text-sm rounded-md max-w-15 px-2" type="number">
+//             </div>
+//           </div>
+//           <div x-bind:data-size-id="large ? '50cl' : '25cl'" data-button-id=${key}>
+//             <a class="button !text-xs md:!text-sm">Add to Cart</a>
+//           </div>
+//         </div>
+// `  
+// }
 
 // get all the buttons
 const addBtns = productsContainer.querySelectorAll('[data-button-id]')
@@ -243,7 +243,7 @@ var page = "pre-order"
 checkoutBtn.addEventListener('click', (e)=>{
   console.log(preOrderList)
   e.preventDefault();
-  fetch('https://thejuicetrybe-production.up.railway.app/client-api/products-confirm/',{
+  fetch('http://127.0.0.1:8000/products-confirm/',{
     method: 'POST',
     headers: {
       'Content-Type': 'application/json'

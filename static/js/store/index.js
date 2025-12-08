@@ -194,8 +194,8 @@ const updateItem = ()=>{
       let quantity = Number(cartItem.quantity)
       let price = cartItem.price
       if (action == 'add'){
-        if(quantity == 100){
-          alert('you surpassed the maximum bulk order of 100 bottles')
+        if(quantity == 50){
+          alert('you surpassed the maximum bulk order of 50 bottles, please go to the preorder page for higher threshold')
         }else{
           quantity += 1
         }
